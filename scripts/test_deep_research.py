@@ -1,0 +1,78 @@
+import csv
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SCRIPT = HERE / "deep_research.py"
+
+
+def run(*args):
+    return subprocess.run(
+        [sys.executable, "-X", "utf8", "-B", str(SCRIPT), *args],
+        capture_output=True, text=True, encoding="utf-8",
+    )
+
+
+class TestDeepResearch(unittest.TestCase):
+    def test_slugify_vietnamese(self):
+        sys.path.insert(0, str(HERE))
+        from deep_research import slugify
+        self.assertEqual(slugify("Ảnh hưởng chính sách tiền tệ đến tiết kiệm!"), "anh-huong-chinh-sach-tien-te-den-tiet-kiem")
+        self.assertEqual(slugify("Đà Nẵng — 2026"), "da-nang-2026")
+
+    def test_full_flow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run("init", "--root", tmp, "--question", "Câu hỏi mẫu?", "--domain", "Kinh tế học")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            project = Path(tmp) / "cau-hoi-mau"
+            self.assertTrue((project / "03_manuscript" / "00-paper-outline-UEH.md").exists())
+
+            # Outline incomplete -> exit 3
+            r = run("check", "--project", str(project), "--stage", "outline", "--min-words", "10")
+            self.assertEqual(r.returncode, 3)
+
+            # Fill 50 verified rows + enough words -> outline pass
+            csv_path = project / "02_literature" / "literature-50.csv"
+            fields = ["id", "title", "authors", "year", "venue", "doi_or_url", "data_summary",
+                      "method_summary", "key_finding", "relevance", "verified", "verified_at", "verified_via", "notes"]
+            with csv_path.open("w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=fields)
+                w.writeheader()
+                for i in range(1, 51):
+                    w.writerow({"id": f"LIT{i:03d}", "title": f"T{i}", "authors": "A", "year": "2020",
+                                "venue": "V", "doi_or_url": f"https://doi.org/10.0/{i}", "data_summary": "D",
+                                "method_summary": "M", "key_finding": "K", "relevance": "R",
+                                "verified": "true", "verified_at": "2026-01-01", "verified_via": "publisher", "notes": ""})
+            outline = project / "03_manuscript" / "00-paper-outline-UEH.md"
+            outline.write_text(outline.read_text(encoding="utf-8") + "\n" + " ".join(["tu"] * 5010), encoding="utf-8")
+            r = run("check", "--project", str(project), "--stage", "outline")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+            # approve execution gate, then full needs figures + full paper without placeholder
+            r = run("approve", "--project", str(project), "--gate", "execution", "--note", "test approve")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            state = json.loads((project / "STATE.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["gates"]["execution"], "approved")
+
+            (project / "06_figures" / "hinh-4-1.png").write_bytes(b"fake-png")
+            with (project / "06_figures" / "figure-index.csv").open("a", encoding="utf-8") as f:
+                f.write("hinh-4-1.png,figures.py,data.csv,Hinh 4.1,test\n")
+            full_text = outline.read_text(encoding="utf-8").replace("[CHỜ DỮ LIỆU — Bước 5]", "Đã điền")
+            full_text += "\n## Kết quả nghiên cứu\nĐã kiểm định.\n"
+            (project / "03_manuscript" / "01-paper-full.md").write_text(full_text, encoding="utf-8")
+            r = run("check", "--project", str(project), "--stage", "full")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_init_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run("init", "--root", tmp, "--question", "Q?")
+            r = run("init", "--root", tmp, "--question", "Q?")
+            self.assertEqual(r.returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
