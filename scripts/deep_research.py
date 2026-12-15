@@ -35,8 +35,9 @@ LITERATURE_FIELDS = [
 ]
 
 REQUIRED_OUTLINE_SECTIONS = [
+    "tóm tắt",
     "câu hỏi nghiên cứu",
-    "giả thuyết",
+    "giả thuyết nghiên cứu",
     "phương pháp nghiên cứu",
     "hàm ý chính sách",
     "tài liệu tham khảo",
@@ -104,100 +105,179 @@ def outline_template(question: str, domain: str) -> str:
 > Trạng thái: ĐỀ CƯƠNG BƯỚC 3 (chưa có dữ liệu/kết quả thực nghiệm).
 > Câu hỏi gốc: {question}
 > Lĩnh vực dự kiến: {domain}
-> Định dạng: luận văn thạc sĩ UEH — đối chiếu văn bản UEH hiện hành tại 00_admin/ueh-format-source.md
-> (nếu chưa đối chiếu được, giữ nhãn TẠM THỜI và nêu rõ ở gate review).
+> Định dạng: mẫu UEH Master of Finance hướng Ứng dụng (UEH-8340201, 5 chương) — xem 00_admin/ueh-format-source.md.
+>
+> BỘ GIÁO DỤC VÀ ĐÀO TẠO — ĐẠI HỌC KINH TẾ THÀNH PHỐ HỒ CHÍ MINH
+> [HỌ VÀ TÊN HỌC VIÊN] — [TÊN ĐỀ TÀI IN HOA]
+> Chuyên ngành: Tài chính — Hướng đào tạo: Ứng dụng — Mã số: 8340201
+> ĐỀ ÁN TỐT NGHIỆP THẠC SĨ KINH TẾ — Người hướng dẫn khoa học: [học hàm, học vị, họ tên]
 
-## TRÍCH YẾU
+## LỜI CAM ĐOAN
 
-TODO: vấn đề, câu hỏi nghiên cứu, phương pháp đề xuất, đóng góp kỳ vọng, từ khóa.
-
-Từ khóa: TODO
+TODO (trang i: tự thực hiện dưới hướng dẫn; số liệu trung thực; trích dẫn đầy đủ; chưa nộp cho học vị khác).
 
 ## MỤC LỤC
 
-TODO: sinh sau khi viết xong.
+TODO: sinh sau khi viết xong (đầy đủ đến cấp mục 3).
 
-## DANH MỤC VIẾT TẮT / BẢNG / HÌNH
+## DANH MỤC CÁC KÍ HIỆU, TỪ VIẾT TẮT / BẢNG / HÌNH
 
-TODO
+TODO (kí hiệu toán + viết tắt; danh mục bảng/hình theo số hiệu chương).
 
-## CHƯƠNG 1: TỔNG QUAN
+## TÓM TẮT
+
+TODO: 250–350 từ, 4 đoạn (bối cảnh & mục tiêu / dữ liệu & phương pháp / kết quả cốt lõi / kết luận & hàm ý) + 4–5 từ khóa. Ở Bước 3 viết phần dự kiến, chốt lại bằng kết quả thật ở Bước 6.
+
+## ABSTRACT
+
+TODO: bản tiếng Anh tương ứng Tóm tắt + Keywords.
+
+## CHƯƠNG 1: GIỚI THIỆU NGHIÊN CỨU
 
 ### 1.1 Lý do chọn đề tài
 
-TODO
+TODO (bối cảnh, kênh truyền dẫn, tính không đồng nhất, khoảng trống và nhu cầu phương pháp).
 
-### 1.2 Mục tiêu nghiên cứu
+### 1.2 Vấn đề nghiên cứu
 
-TODO
+TODO (3 hạn chế của nghiên cứu hiện có: cấp tổng thể/thiếu phân rã; tuyến tính/trung bình bỏ sót cực trị; thiếu tổ hợp kỹ thuật sâu).
 
-### 1.3 Câu hỏi nghiên cứu
+### 1.3 Mục tiêu nghiên cứu
 
-Câu hỏi chính: TODO (diễn giải từ câu hỏi gốc)
-Câu hỏi phụ: TODO
+Mục tiêu tổng quát: TODO
+Mục tiêu cụ thể: TODO (3–4 gạch, gắn trạng thái/nhóm và độ bền)
 
-### 1.4 Đối tượng và phạm vi nghiên cứu
+### 1.4 Câu hỏi nghiên cứu
 
-TODO (đối tượng, không gian, thời gian, dân số/đơn vị quan sát)
+(1) TODO
+(2) TODO
+(3) TODO
 
 ### 1.5 Giả thuyết nghiên cứu
 
-TODO (mỗi giả thuyết: biến, chiều kỳ vọng, cơ sở từ Chương 2)
+TODO (H1..Hn tương ứng 1-1 câu hỏi; mỗi giả thuyết kèm cơ sở chiều hướng từ Chương 2)
 
-### 1.6 Đóng góp kỳ vọng và kết cấu luận văn
+### 1.6 Đóng góp nghiên cứu
+
+TODO (học thuật + thực tiễn)
+
+### 1.7 Đối tượng và phạm vi nghiên cứu
+
+TODO (đối tượng quan hệ biến; không gian; thời gian và tần suất; đơn vị phân tích; lý do giới hạn dữ liệu)
+
+### 1.8 Kết cấu của luận văn
+
+TODO (tóm lược 5 chương)
+
+## CHƯƠNG 2: TỔNG QUAN LÝ THUYẾT VÀ NGHIÊN CỨU LIÊN QUAN
+
+### 2.1 Các khái niệm cơ bản
+
+#### 2.1.1 Khái niệm và cách lượng hóa biến độc lập (X)
+
+TODO (định nghĩa, công thức đo lường chuẩn, biến thể quy mô/toàn cầu-nội địa nếu có)
+
+#### 2.1.2 Khái niệm và cách lượng hóa biến phụ thuộc (Y)
+
+TODO (định nghĩa, công thức tính và lý do chọn thống kê)
+
+### 2.2 Các lý thuyết nền tảng
+
+TODO (3 lý thuyết bổ trợ; sau mỗi lý thuyết nêu dự báo chiều tác động; tiểu kết biện minh mô hình Chương 3)
+
+### 2.3 Tổng quan các nghiên cứu thực nghiệm
+
+#### 2.3.1 Nghiên cứu quốc tế
 
 TODO
 
-## CHƯƠNG 2: TỔNG QUAN NGHIÊN CỨU
-
-TODO: phân nhóm tối thiểu 50 nghiên cứu đã kiểm chứng ở 02_literature/literature-50.csv theo
-tranh luận/trường phái, nêu kết quả trái chiều và khoảng trống nghiên cứu dẫn tới đề tài này.
-
-## CHƯƠNG 3: CƠ SỞ LÝ THUYẾT, MÔ HÌNH VÀ PHƯƠNG PHÁP NGHIÊN CỨU
-
-### 3.1 Cơ sở lý thuyết
+#### 2.3.2 Nghiên cứu tại Việt Nam
 
 TODO
 
-### 3.2 Mô hình nghiên cứu và giả thuyết chi tiết
+#### Tiểu kết Chương 2: khoảng trống nghiên cứu
 
-TODO
+TODO (3 khoảng trống: bối cảnh mới nổi, cấp độ phân rã, tổ hợp phương pháp; từ tối thiểu 50 nghiên cứu đã kiểm chứng ở 02_literature/literature-50.csv)
+
+## CHƯƠNG 3: PHƯƠNG PHÁP NGHIÊN CỨU
+
+### 3.1 Dữ liệu và định nghĩa biến
+
+#### 3.1.1 Nguồn dữ liệu và mẫu nghiên cứu
+
+TODO (giai đoạn, tần suất + lý do, nguồn uy tín, tiêu chí mẫu/loại trừ, xử lý khuyết/outlier)
+
+#### 3.1.2 Cách thức đo lường biến số
+
+TODO kèm Bảng 3.1 đúng 5 cột: Loại biến | Tên biến | Ký hiệu | Cách đo lường/Đơn vị | Nguồn dữ liệu
+
+### 3.2 Mô hình nghiên cứu
+
+TODO (phương trình đặc tả tổng quát bằng kí hiệu thật của đề tài; cơ sở lựa chọn biến/kiểm soát)
 
 ### 3.3 Phương pháp nghiên cứu
 
-TODO: thiết kế, dữ liệu cần thu, biến và thang đo, mô hình phân tích, kiểm định,
-quy trình thu thập - xử lý - phân tích, đạo đức nghiên cứu và giới hạn dự kiến.
+TODO (mỗi phương pháp: (a) mục tiêu & ưu điểm, (b) thiết lập/công thức/kiểm định/kỹ thuật ước lượng, (c) ý nghĩa kinh tế; chỉ ghi phương pháp sẽ thật sự chạy)
 
-## CHƯƠNG 4: DỮ LIỆU VÀ KẾT QUẢ NGHIÊN CỨU
+## CHƯƠNG 4: KẾT QUẢ NGHIÊN CỨU VÀ THẢO LUẬN
 
-[CHỜ DỮ LIỆU — Bước 5] Quy trình xử lý dữ liệu dự kiến: TODO (nguồn, cỡ mẫu, làm sạch).
-[CHỜ DỮ LIỆU — Bước 5] Kết quả kiểm định giả thuyết: TODO.
-[CHỜ DỮ LIỆU — Bước 5] Hình kết quả: TODO (trích từ 06_figures/ sau Bước 5).
+### 4.1 Kiểm định đặc tính dữ liệu
+
+#### 4.1.1 Thống kê mô tả
+
+[CHỜ DỮ LIỆU — Bước 5] TODO (Mean/Std/Min/Max/Skewness/Kurtosis — Bảng 4.1)
+
+#### 4.1.2 Kiểm định tính dừng và đặc tính phân phối
+
+[CHỜ DỮ LIỆU — Bước 5] TODO (ADF/PP, Jarque–Bera — Bảng 4.2)
+
+### 4.2 Kết quả mô hình định lượng 1
+
+[CHỜ DỮ LIỆU — Bước 5] TODO (toàn mẫu → theo nhóm/trạng thái → tổng hợp; bảng/hình theo chương)
+
+### 4.3 Kết quả mô hình định lượng 2 / phân tích mở rộng
+
+[CHỜ DỮ LIỆU — Bước 5] TODO (phi tuyến/bất đối xứng nếu có; so sánh nhóm; đối chiếu hai mô hình nếu có)
+
+### 4.4 Kết quả mô hình kiểm định bổ trợ
+
+[CHỜ DỮ LIỆU — Bước 5] TODO (nếu thiết kế có)
+
+### 4.5 Kiểm định tính bền vững (Robustness Check)
+
+[CHỜ DỮ LIỆU — Bước 5] TODO (tối thiểu 2 kịch bản độc lập: thay biến/thang đo; thay khung thời gian/mẫu con/loại cú sốc)
+
+### 4.6 Thảo luận kết quả nghiên cứu
+
+[CHỜ DỮ LIỆU — Bước 5] TODO (đối chiếu lý thuyết 2.2 và thực nghiệm 2.3)
 
 ## CHƯƠNG 5: KẾT LUẬN VÀ HÀM Ý CHÍNH SÁCH
 
-### 5.1 Kết luận theo câu hỏi nghiên cứu
+### 5.1 Kết luận nghiên cứu và trả lời các giả thuyết
 
-TODO
+TODO (khung ở Bước 3; đối chiếu H1..Hn ở Bước 6)
 
-### 5.2 Hạn chế và hướng nghiên cứu tiếp theo
+### 5.2 Hàm ý chính sách và quản trị
 
-TODO
-
-### 5.3 Hàm ý chính sách
-
-#### Đối với nhà đầu tư
+#### 5.2.1 Đối với cơ quan quản lý và hoạch định chính sách
 
 TODO (khung; điền căn cứ kết quả ở Bước 6)
 
-#### Đối với nhà nước / cơ quan quản lý
+#### 5.2.2 Đối với các định chế tài chính
 
 TODO (khung; điền căn cứ kết quả ở Bước 6)
+
+#### 5.2.3 Đối với nhà đầu tư
+
+TODO (khung; điền căn cứ kết quả ở Bước 6)
+
+### 5.3 Hạn chế của nghiên cứu và hướng phát triển
+
+TODO
 
 ## TÀI LIỆU THAM KHẢO
 
-TODO: chỉ gồm nghiên cứu đã kiểm chứng trong 02_literature/literature-50.csv, định dạng thống nhất
-(mặc định APA nếu văn bản UEH không quy định khác).
+TODO: APA 7th biến thể UEH, A–Z, khớp 100% trích dẫn; chỉ gồm nghiên cứu đã kiểm chứng trong 02_literature/literature-50.csv.
 
 ## PHỤ LỤC
 
@@ -240,8 +320,10 @@ def cmd_init(args: argparse.Namespace) -> int:
 """)
     write_if_absent(project / "00_admin" / "approvals.md", "# Nhật ký duyệt (gate)\n\nGhi mỗi lần người dùng duyệt: ngày, gate, nội dung.\n")
     write_if_absent(project / "00_admin" / "ueh-format-source.md",
-                    "# Nguồn chuẩn UEH đã tra cứu\n\nTODO: tên văn bản, cơ quan ban hành, URL, ngày truy cập.\n"
-                    "Chưa đối chiếu được thì giữ nhãn TẠM THỜI trong bài (xem references/ueh-format.md của skill).\n")
+                    "# Nguồn chuẩn UEH đã tra cứu\n\n"
+                    "Mẫu mặc định của skill: UEH Master of Finance hướng Ứng dụng (UEH-8340201, 5 chương)\n"
+                    "— file mẫu người dùng cung cấp, bản đính kèm trong skill tại references/ueh-applied-template-blueprint.md.\n"
+                    "Ghi thêm nếu có văn bản UEH chính thức mới hơn được đối chiếu: tên văn bản, cơ quan ban hành, URL, ngày truy cập.\n")
     write_if_absent(project / "01_plan" / "research-plan.md", """# Kế hoạch nghiên cứu đa khía cạnh
 
 ## 1. Khía cạnh đời thường

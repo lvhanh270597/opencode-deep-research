@@ -1,6 +1,6 @@
 # deep-research — OpenCode skill
 
-Skill nghiên cứu chuyên sâu: từ một câu hỏi đầu vào, skill đi qua 6 bước — (1) xác định lĩnh vực (hỏi lại nếu mơ hồ), (2) kế hoạch đa khía cạnh đời thường / tâm linh / khoa học với bảng tối thiểu 50 nghiên cứu đã kiểm chứng, (3) bài nghiên cứu ≥5.000 từ theo cấu trúc luận văn thạc sĩ UEH, (4) thư mục theo chủ đề nghiên cứu, (5) thực thi (thu thập dữ liệu, code Python, hình kết quả) **chỉ sau khi người dùng duyệt**, (6) điền kết quả + hàm ý chính sách cho nhà đầu tư và nhà nước vào bài.
+Skill nghiên cứu chuyên sâu: từ một câu hỏi đầu vào, skill đi qua 6 bước — (1) xác định lĩnh vực (hỏi lại nếu mơ hồ), (2) kế hoạch đa khía cạnh đời thường / tâm linh / khoa học với bảng tối thiểu 50 nghiên cứu đã kiểm chứng, (3) bài nghiên cứu ≥5.000 từ theo **mẫu UEH Master of Finance hướng Ứng dụng (UEH-8340201, 5 chương)** — phần mở đầu gồm bìa chính/phụ, lời cam đoan, mục lục, danh mục kí hiệu/bảng/hình và Tóm tắt & Abstract 4 đoạn; (4) thư mục theo chủ đề nghiên cứu, (5) thực thi (thu thập dữ liệu, code Python, hình kết quả) **chỉ sau khi người dùng duyệt**, (6) điền kết quả + hàm ý chính sách (quản lý nhà nước / định chế tài chính / nhà đầu tư) vào bài.
 
 Cấu trúc repo chính là thư mục skill (thư mục gốc chứa `SKILL.md`):
 
@@ -8,7 +8,8 @@ Cấu trúc repo chính là thư mục skill (thư mục gốc chứa `SKILL.md`
 SKILL.md                     # quy trình 6 bước + cổng duyệt + quy tắc giao tài liệu trong thread
 references/
   workflow-gates.md          # cây thư mục đề tài, máy trạng thái, các gate
-  ueh-format.md              # chuẩn trình bày UEH (bắt buộc đối chiếu văn bản gốc khi chạy)
+  ueh-format.md              # chuẩn trình bày UEH theo mẫu applied (5 chương, Tóm tắt & Abstract)
+  ueh-applied-template-blueprint.md # bản mẫu applied gốc do người dùng cung cấp (nguồn chuẩn của skill)
   literature-protocol.md     # giao thức xây bảng ≥50 nghiên cứu
   research-design.md         # đề xuất phương pháp (Chương 3)
   execution-python.md        # thu thập dữ liệu, code, hình

@@ -30,6 +30,11 @@ class TestDeepResearch(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             project = Path(tmp) / "cau-hoi-mau"
             self.assertTrue((project / "03_manuscript" / "00-paper-outline-UEH.md").exists())
+            outline_text = (project / "03_manuscript" / "00-paper-outline-UEH.md").read_text(encoding="utf-8")
+            # Skeleton mac dinh la mau UEH huong Ung dung (UEH-8340201, 5 chuong)
+            for marker in ["TÓM TẮT", "ABSTRACT", "8340201", "CHƯƠNG 3: PHƯƠNG PHÁP NGHIÊN CỨU",
+                           "Bảng 3.1", "4.5 Kiểm định tính bền vững", "5.2.2 Đối với các định chế tài chính"]:
+                self.assertIn(marker, outline_text)
 
             # Outline incomplete -> exit 3
             r = run("check", "--project", str(project), "--stage", "outline", "--min-words", "10")

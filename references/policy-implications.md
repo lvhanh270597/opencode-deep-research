@@ -1,7 +1,8 @@
-# Hàm ý chính sách (Chương 5, Bước 6)
+# Hàm ý chính sách (Mục 5.2 Chương 5 theo mẫu applied, Bước 6)
 
 Viết sau khi có kết quả thật; gắn mỗi hàm ý với một kết quả/giả thuyết cụ thể — hàm ý không có kết quả nâng đỡ
-thì ghi rõ là suy luận chuyên gia/đề xuất thận trọng, không trình bày như phát hiện.
+thì ghi rõ là suy luận chuyên gia/đề xuất thận trọng, không trình bày như phát hiện. Thứ tự trình bày trong
+bài: 5.2.1 cơ quan quản lý nhà nước → 5.2.2 định chế tài chính/doanh nghiệp liên quan → 5.2.3 nhà đầu tư.
 
 ## Cho nhà đầu tư
 
@@ -9,6 +10,12 @@ thì ghi rõ là suy luận chuyên gia/đề xuất thận trọng, không trì
   kèm điều kiện áp dụng (khẩu vị rủi ro, kỳ hạn, bối cảnh) và dấu hiệu nên bỏ qua nếu điều kiện không đạt.
 - Rủi ro và chi phí của hành động khuyến nghị; những gì kết quả **không** chứng minh (tránh ngoại suy quá mẫu).
 - Theo dõi sau triển khai: chỉ số/kỳ hạn nào dùng để rà soát lại khuyến nghị.
+
+## Cho định chế tài chính / doanh nghiệp liên quan (5.2.2)
+
+- Thay đổi vận hành/công bố thông tin/quản trị rủi ro suy ra từ kết quả (vd. minh bạch phí và spread nếu kết
+  quả cho thấy chi phí là biến quyết định; cảnh báo ký quỹ nếu mô phỏng cho thấy gọi ký quỹ thường xuyên).
+- Không biến hàm ý này thành quảng cáo sản phẩm; nêu rõ điều kiện và rủi ro cho khách hàng/người dùng cuối.
 
 ## Cho nhà nước / cơ quan quản lý
 

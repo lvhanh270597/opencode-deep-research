@@ -1,61 +1,81 @@
-# Chuẩn trình bày UEH — luận văn thạc sĩ (mặc định của skill)
+# Chuẩn trình bày UEH — mẫu Master of Finance hướng Ứng dụng (mặc định của skill)
 
-## Quy tắc nguồn (bắt buộc trước khi viết Bước 3)
+Nguồn mẫu do người dùng cung cấp: `ueh_finance_applied_thesis_template.md` (UEH Master of Finance
+Applied Thesis/Research Paper Template, 5 chương). Bản gốc của mẫu được đính kèm trong skill tại
+`references/ueh-applied-template-blueprint.md` — đọc file đó khi cần chi tiết từng mục. Mẫu này là
+mặc định cố định của skill từ 15/12/2026 (thay cho cấu trúc luận văn thạc sĩ 5 chương cũ và mẫu
+tổng quát 6 chương).
 
-1. Mỗi lượt nghiên cứu, trước khi viết bài, tra cứu văn bản hiện hành của UEH (Đại học Kinh tế TP.HCM) về
-   tổ chức đào tạo sau đại học / quy định luận văn thạc sĩ / hướng dẫn trình bày, từ nguồn chính thống:
-   trang Ban Đào tạo UEH (`daotao.ueh.edu.vn`, mục Quy chế & Quy định), Phòng Quản lý đào tạo sau đại học,
-   hoặc tài liệu mẫu do UEH/khoa phát hành. Ghi vào `<đề tài>/00_admin/ueh-format-source.md`:
-   tên văn bản, cơ quan ban hành, số/hiệu lực (nếu có), URL truy cập, ngày truy cập, và các điểm trình bày
-   trích được.
-2. Nếu văn bản gốc mâu thuẫn với mặc định tạm thời dưới đây → **văn bản gốc thắng**; cập nhật file trên
-   thư mục đề tài, không sửa suy diễn thành "chuẩn UEH" khi chưa có văn bản.
-3. Nếu không truy xuất được (mạng hỏng, trang đăng nhập, không tìm thấy): giữ nhãn
-   `TẠM THỜI — chưa đối chiếu văn bản UEH hiện hành` trong đề cương và nhắc trong báo cáo gate REVIEW.
-   Không khẳng định trang trí/phông chữ cụ thể là quy định chính thức nếu chưa kiểm chứng.
-4. Chú ý quy định UEH về kiểm soát đạo văn và sử dụng AI trong sản phẩm học thuật: trích dẫn đầy đủ,
-   phân biệt paraphrase/trích nguyên văn, không nộp bài có nội dung AI chưa kiểm chứng như sản phẩm học thuật.
+## Quy tắc nguồn
 
-## Cấu trúc luận văn thạc sĩ (khung mặc định khi chưa có văn bản khác)
+1. Trước khi viết Bước 3, vẫn ghi vào `<đề tài>/00_admin/ueh-format-source.md`: mẫu áp dụng là
+   `ueh_finance_applied_thesis_template.md` (bản đính kèm trong skill), kèm ngày áp dụng. Nếu UEH/khoa
+   ban hành văn bản trình bày chính thức mới hơn, văn bản chính thức thắng và cập nhật file trên.
+2. Chú ý quy định UEH về đạo văn và sử dụng AI trong sản phẩm học thuật: trích dẫn đầy đủ, phân biệt
+   paraphrase/trích nguyên văn.
 
-Phần mở đầu:
-- Trang bìa (tên trường/khoa, đề tài, loại luận văn, tác giả, người hướng dẫn nếu có, năm).
-- Lời cam kết; Danh mục viết tắt; Danh mục bảng/hình/biểu đồ (nếu văn bản yêu cầu).
-- Trích yếu (Abstract) tiếng Việt + tiếng Anh, từ khóa (Keywords).
+## Văn phong và quy ước (mẫu Mục 0)
 
-Nội dung chính:
-- **Chương 1 — Tổng quan đề tài:** lý do chọn đề tài; mục tiêu nghiên cứu; câu hỏi nghiên cứu;
-  đối tượng và phạm vi nghiên cứu; giả thuyết nghiên cứu (nếu thiết kế kiểm định); đóng góp kỳ vọng;
-  kết cấu luận văn.
-- **Chương 2 — Tổng quan nghiên cứu:** lược khảo từ bảng ≥50 nghiên cứu (phân nhóm, so sánh kết quả trái
-  chiều, khoảng trống nghiên cứu) làm cơ sở cho Chương 3.
-- **Chương 3 — Cơ sở lý thuyết, mô hình và phương pháp nghiên cứu:** lý thuyết nền, mô hình đề xuất,
-  giả thuyết chi tiết từng biến/quan hệ; phương pháp (thiết kế mẫu — định tính/định lượng/hỗn hợp,
-  dữ liệu cần thu, biến và thang đo, mô hình phân tích, kiểm định, xử lý, đạo đức nghiên cứu).
-- **Chương 4 — Kết quả nghiên cứu:** dữ liệu thực tế, thống kê mô tả, đánh giá mô hình/kiểm định giả thuyết,
-  bảng và hình (ở Bước 3 để khung `[CHỜ DỮ LIỆU — Bước 5]`).
-- **Chương 5 — Kết luận và hàm ý chính sách:** tóm tắt kết quả theo từng câu hỏi/giả thuyết; hạn chế;
-  hướng nghiên cứu tiếp; **hàm ý chính sách cho nhà đầu tư và cho nhà nước/cơ quan quản lý** (Bước 6).
+- Ngôi thứ ba học thuật ("Nghiên cứu này...", "Luận văn xem xét...", "Kết quả thực nghiệm chỉ ra...");
+  không dùng "tôi/chúng tôi" trừ Lời cam đoan.
+- Mỗi tiểu mục viết theo cấu trúc 3 bước: dẫn nhập mục tiêu → triển khai nội dung/phân tích → tiểu kết
+  (hàm ý và cầu nối sang mục tiếp theo).
+- Trích dẫn APA 7th biến thể UEH: 1 tác giả `(Tác giả, Năm)` hoặc `Tác giả (Năm)`; 2 tác giả nối bằng
+  "và"; từ 3 tác giả dùng "và cộng sự". Danh mục tham khảo A–Z theo họ tác giả đầu, khớp 100% với trích
+  dẫn trong bài.
+- Đánh số phân cấp `CHƯƠNG 1: ...`, `1.1. ...`, `1.1.1. ...`; Bảng/Hình đánh số theo chương, tiêu đề
+  Bảng đặt phía trên bảng, tiêu đề Hình đặt phía dưới hình.
 
-Phần cuối:
-- Danh mục tài liệu tham khảo (chỉ gồm nguồn đã kiểm chứng; định dạng thống nhất — mặc định APA nếu văn
-  bản UEH không quy định khác, ghi rõ lựa chọn).
-- Phụ lục: bảng 50 nghiên cứu đầy đủ, công cụ thu thập, từ điển biến, kết quả phụ trợ.
+## Phần mở đầu (đánh số trang La mã i–ix trong bản giấy)
 
-## Mặc định trình bày TẠM THỜI (áp dụng khi chưa đối chiếu được văn bản gốc; văn bản gốc luôn thắng)
+1. **Trang bìa chính & trang bìa phụ:** Bộ GD&ĐT, UEH, họ tên học viên, tên đề tài in hoa đậm (thể hiện
+   biến độc lập/phụ thuộc, phạm vi và phương pháp), Chuyên ngành Tài chính, Hướng Ứng dụng, Mã số
+   8340201, "ĐỀ ÁN TỐT NGHIỆP THẠC SĨ KINH TẾ", người hướng dẫn khoa học, năm.
+2. **Lời cam đoan (trang i):** tự thực hiện dưới hướng dẫn, số liệu trung thực từ nguồn tin cậy, xử lý
+   đúng quy trình, trích dẫn đầy đủ, chưa nộp cho học vị/chương trình khác.
+3. **Danh mục đầu bài (ii–vii):** Mục lục đến cấp mục 3; danh mục kí hiệu và từ viết tắt (gồm cả kí
+   hiệu toán như α, ρ, Π); danh mục bảng và danh mục hình với số hiệu/tên chính xác.
+4. **Tóm tắt & Abstract (viii–ix):** mỗi phần khoảng 250–350 từ, 4 đoạn chuẩn — (1) bối cảnh & mục tiêu,
+   (2) dữ liệu & phương pháp định lượng, (3) kết quả cốt lõi, (4) kết luận & hàm ý — kèm 4–5 từ khóa/
+   Keywords. Đây là mục bắt buộc trong mẫu này (không bỏ như mẫu tổng quát).
 
-- Khổ A4; nội dung bằng Markdown trong đề tài, khi xuất bản trình bày thì dùng font dễ đọc tương đương
-  chuẩn học thuật Việt Nam (thường Times New Roman), cỡ thân bài 13–14, giãn dòng 1.3–1.5, canh lề thường
-  gặp 2–2.5 cm — **đây là mặc định tạm thời theo thông lệ, không phải trích dẫn quy định UEH**.
-- Đánh số chương/mục/bảng/hình nhất quán (`Bảng 4.1`, `Hình 4.1`); mọi bảng/hình có tiêu đề, nguồn dữ liệu
-  và ghi chú.
-- Trích dẫn trong bài theo kiểu tác giả–năm khớp danh mục tham khảo; mỗi tài liệu trong danh mục phải xuất
-  hiện trong bài hoặc được nêu là tài liệu lược khảo ở Chương 2/phụ lục.
-- Thuật ngữ lần đầu xuất hiện kèm nguyên bản tiếng Anh trong ngoặc; viết tắt được giải thích ở danh mục.
+## Nội dung chính — 5 chương
+
+- **Chương 1: Giới thiệu nghiên cứu (~10%)** — 1.1 Lý do chọn đề tài (bối cảnh, kênh truyền dẫn, tính
+  không đồng nhất, khoảng trống+phương pháp hiện đại); 1.2 Vấn đề nghiên cứu (3 hạn chế của nghiên cứu
+  hiện có); 1.3 Mục tiêu (tổng quát + cụ thể theo trạng thái/độ bền); 1.4 Câu hỏi (đánh số (1),(2),...
+  bám mục tiêu); 1.5 Giả thuyết H1..Hn tương ứng câu hỏi; 1.6 Đóng góp (học thuật + thực tiễn);
+  1.7 Đối tượng & phạm vi (đối tượng, không gian, thời gian/tần suất, đơn vị phân tích); 1.8 Kết cấu.
+- **Chương 2: Tổng quan lý thuyết và nghiên cứu liên quan (~20%)** — 2.1 Khái niệm cơ bản (2.1.1 biến
+  độc lập X: định nghĩa, công thức, biến thể quy mô; 2.1.2 biến phụ thuộc Y: định nghĩa, công thức —
+  vd. log-return — và lý do chọn thống kê); 2.2 Các lý thuyết nền tảng (3 lý thuyết + tiểu kết biện minh
+  cho mô hình); 2.3 Tổng quan thực nghiệm (quốc tế → Việt Nam theo mạch chủ đề; tiểu kết 3 khoảng trống:
+  bối cảnh mới nổi, cấp độ phân rã, tổ hợp phương pháp).
+- **Chương 3: Phương pháp nghiên cứu (~15%)** — 3.1 Dữ liệu và định nghĩa biến (3.1.1 nguồn/mẫu/tần
+  suất + lý do chọn; 3.1.2 đo lường biến kèm **Bảng 3.1** đúng 5 cột: Loại biến | Tên biến | Ký hiệu |
+  Cách đo lường/Đơn vị | Nguồn dữ liệu); 3.2 Mô hình nghiên cứu (phương trình đặc tả + cơ sở lựa chọn
+  biến); 3.3 Phương pháp (mỗi phương pháp theo cấu trúc 3 phần: mục tiêu & ưu điểm → thiết lập/công
+  thức/kiểm định/kỹ thuật ước lượng → ý nghĩa kinh tế; gồm phương pháp chính, phương pháp mở rộng và
+  kiểm định/kiểm định bổ trợ phù hợp đề tài — không áp đặt tên phương pháp mẫu nếu không phù hợp dữ liệu).
+- **Chương 4: Kết quả nghiên cứu và thảo luận (~35%)** — 4.1 Đặc tính dữ liệu (4.1.1 thống kê mô tả
+  Mean/Std/Min/Max/Skewness/Kurtosis ở Bảng 4.1; 4.1.2 tính dừng ADF/PP và phân phối chuẩn Jarque–Bera
+  ở Bảng 4.2); 4.2 Kết quả mô hình định lượng 1 (toàn mẫu → theo nhóm/trạng thái → tổng hợp; bảng hệ số/
+  đồ thị tương ứng thiết kế thật, không bịa cấu trúc panel nếu dữ liệu là chuỗi thời gian); 4.3 Kết quả
+  mô hình định lượng 2/phân tích mở rộng (phi tuyến/bất đối xứng nếu thiết kế có, so sánh nhóm/thị
+  trường, đối chiếu chéo hai mô hình nếu có); 4.4 Kiểm định bổ trợ (nếu có); 4.5 Tính bền vững (ít nhất
+  2 kịch bản độc lập: thay biến/thang đo, thay khung thời gian/mẫu con/loại cú sốc); nội dung thảo luận
+  đối chiếu lý thuyết Mục 2.2 và thực nghiệm Mục 2.3 trong Chương 4.
+- **Chương 5: Kết luận và hàm ý chính sách (~10%)** — 5.1 Kết luận & trả lời từng giả thuyết (chấp
+  nhận/bác bỏ/đúng một phần); 5.2 Hàm ý theo 3 nhóm: 5.2.1 cơ quan quản lý/hoạch định chính sách,
+  5.2.2 định chế tài chính/quản trị, 5.2.3 nhà đầu tư — mọi hàm ý gắn bằng chứng Chương 4; 5.3 Hạn chế
+  (2–3 mục) và hướng phát triển.
+
+## Tài liệu tham khảo & phụ lục
+
+APA 7th A–Z khớp 100% trích dẫn; phụ lục chứa bảng chi tiết/kiểm định bổ sung/mã nguồn tóm tắt nếu cần.
 
 ## Kiểm tra trước gate REVIEW
 
-- Đề cương/bài Bước 3 ≥5000 từ (đếm bằng `check --stage outline`, không tự đếm tay).
-- Đủ các mục: câu hỏi nghiên cứu, giả thuyết, phương pháp, khung Chương 4, khung hàm ý chính sách.
-- Không còn khẳng định kết quả thực nghiệm chưa thu thập; mọi nhận định chưa có dữ liệu được đánh dấu
-  `[CHỜ DỮ LIỆU — Bước 5]` hoặc diễn đạt dạng dự kiến/kỳ vọng.
+- Đề cương/bài Bước 3 ≥5000 từ (`check --stage outline`): đủ Tóm tắt, câu hỏi, giả thuyết, phương pháp,
+  khung Chương 4, khung hàm ý Chương 5; không khẳng định kết quả chưa thu thập (`[CHỜ DỮ LIỆU — Bước 5]`),
+  không còn ngôn ngữ quy trình trong thân bài khi xuất bản hoàn chỉnh.

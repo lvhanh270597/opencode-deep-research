@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Nghiên cứu chuyên sâu từ một câu hỏi đầu vào — xác định lĩnh vực, lập kế hoạch đa khía cạnh (đời thường, tâm linh, khoa học với bảng ≥50 nghiên cứu đã kiểm chứng), viết bài nghiên cứu ≥5000 từ theo chuẩn luận văn thạc sĩ UEH, lưu vào thư mục theo chủ đề, và chỉ khi người dùng duyệt mới thu thập dữ liệu bằng Python, trích xuất hình ảnh kết quả và điền kết quả + hàm ý chính sách vào bài.
+description: Nghiên cứu chuyên sâu từ một câu hỏi đầu vào — xác định lĩnh vực, lập kế hoạch đa khía cạnh (đời thường, tâm linh, khoa học với bảng ≥50 nghiên cứu đã kiểm chứng), viết bài nghiên cứu ≥5000 từ theo mẫu UEH Master of Finance hướng Ứng dụng 5 chương (UEH-8340201), lưu vào thư mục theo chủ đề, và chỉ khi người dùng duyệt mới thu thập dữ liệu bằng Python, trích xuất hình ảnh kết quả và điền kết quả + hàm ý chính sách vào bài.
 ---
 
 # Deep Research — từ câu hỏi đến bài nghiên cứu hoàn chỉnh
@@ -90,23 +90,28 @@ Lập `01_plan/research-plan.md` phủ ba khía cạnh, trọng tâm khoa học:
 
 ## Bước 3 — Đề cương/bài nghiên cứu theo chuẩn UEH (gate review)
 
-Viết `03_manuscript/00-paper-outline-UEH.md` tối thiểu **5000 từ** theo cấu trúc luận văn thạc sĩ UEH trong
-[ueh-format.md](references/ueh-format.md) và dàn ý/word-budget trong
+Viết `03_manuscript/00-paper-outline-UEH.md` tối thiểu **5000 từ** theo mẫu UEH **Master of Finance
+hướng Ứng dụng (UEH-8340201, 5 chương)** trong [ueh-format.md](references/ueh-format.md) (bản mẫu gốc
+đính kèm tại `references/ueh-applied-template-blueprint.md`) và dàn ý/word-budget trong
 [manuscript-outline.md](references/manuscript-outline.md):
 
-- Trang bìa, trích yếu (vi/en), mục lục, danh mục bảng/hình/biểu đồ, danh mục viết tắt.
-- Chương 1: lý do chọn đề tài, mục tiêu, câu hỏi nghiên cứu, đối tượng/phạm vi, giả thuyết, đóng góp, kết cấu.
-- Chương 2: tổng quan từ bảng 50 nghiên cứu (phân nhóm theo trường phái/kết quả trái chiều, khoảng trống).
-- Chương 3: cơ sở lý thuyết + mô hình nghiên cứu + giả thuyết chi tiết; **đề xuất phương pháp nghiên cứu**
-  (thiết kế, dữ liệu cần, biến/thang đo, mô hình, kiểm định, đạo đức) theo
-  [research-design.md](references/research-design.md).
-- Chương 4 (Bước 3 chỉ đặt khung): dữ liệu dự kiến + quy trình xử lý — đánh dấu rõ `[CHỜ DỮ LIỆU — Bước 5]`.
-- Chương 5: dự thảo kết luận + khung hàm ý chính sách (chưa khẳng định kết quả chưa có).
-- Tài liệu tham khảo trích đúng các nghiên cứu đã kiểm chứng ở Bước 2.
-- Trước khi viết: tra cứu và lưu văn bản/quy định trình bày hiện hành của UEH vào
-  `00_admin/ueh-format-source.md` kèm URL + ngày truy cập (quy trình trong ueh-format.md). Nếu không truy
-  xuất được bản gốc, dùng mặc định ghi nhãn "TẠM THỜI" trong file và nêu rõ khi báo cáo — không khẳng định
-  đó là chuẩn chính thức.
+- Phần mở đầu: trang bìa chính/phụ, lời cam đoan, mục lục đến cấp 3, danh mục kí hiệu/viết tắt và bảng/hình,
+  **Tóm tắt & Abstract** (mỗi thứ ~250–350 từ, 4 đoạn chuẩn + từ khóa).
+- Chương 1 (1.1–1.8): lý do chọn đề tài, vấn đề nghiên cứu, mục tiêu, câu hỏi đánh số, giả thuyết H1..Hn,
+  đóng góp, đối tượng/phạm vi (không gian/thời gian/đơn vị phân tích), kết cấu.
+- Chương 2: khái niệm X/Y và cách lượng hóa (2.1), lý thuyết nền tảng + tiểu kết (2.2), tổng quan thực
+  nghiệm quốc tế → Việt Nam từ bảng ≥50 nghiên cứu + tiểu kết 3 khoảng trống (2.3).
+- Chương 3: dữ liệu & định nghĩa biến kèm Bảng 3.1 đúng 5 cột (Loại biến | Tên biến | Ký hiệu | Cách đo/Đơn vị |
+  Nguồn), mô hình nghiên cứu, và từng phương pháp theo cấu trúc 3 phần (mục tiêu/ưu điểm → thiết lập/kiểm định/
+  ước lượng → ý nghĩa kinh tế) theo [research-design.md](references/research-design.md).
+- Chương 4 (Bước 3 chỉ đặt khung `[CHỜ DỮ LIỆU — Bước 5]`): đặc tính dữ liệu (mô tả + ADF/PP/JB), kết quả
+  theo từng khối mô hình thật của đề tài, kiểm định bổ trợ, độ vững ≥2 kịch bản, thảo luận.
+- Chương 5: dự thảo kết luận theo từng giả thuyết + khung hàm ý (5.2.1 quản lý nhà nước → 5.2.2 định chế
+  tài chính → 5.2.3 nhà đầu tư) + hạn chế (chưa khẳng định kết quả chưa có).
+- Văn phong ngôi thứ ba (trừ Lời cam đoan), APA 7th biến thể UEH khớp 100% giữa thân bài và danh mục;
+  bảng/hình đánh số theo chương. Tài liệu tham khảo trích đúng các nghiên cứu đã kiểm chứng ở Bước 2.
+- Trước khi viết: ghi mẫu áp dụng vào `00_admin/ueh-format-source.md` (mẫu applied đính kèm trong skill +
+  ngày áp dụng; nếu UEH ban hành văn bản chính thức mới hơn thì văn bản chính thức thắng).
 - Viết xong chạy `check --stage outline` (phải đạt ≥5000 từ, đủ bảng 50, đủ mục bắt buộc), báo cáo ngắn
   kèm đường dẫn file và **dừng chờ người dùng review**. Ghi `STATE.json: outline_review=pending`.
 
@@ -131,12 +136,13 @@ Chỉ khi người dùng nói rõ approve/cho chạy (ghi `approve --gate execut
 
 ## Bước 6 — Điền kết quả + hàm ý chính sách vào bài
 
-- Tạo `03_manuscript/01-paper-full.md` từ đề cương Bước 3: điền Chương 4 (dữ liệu thực tế, thống kê mô tả,
-  kiểm định, bảng/hình trích từ `06_figures/`), đối chiếu từng giả thuyết (chấp nhận/bác bỏ/phần), thảo luận
-  với 50 nghiên cứu, hạn chế.
-- Viết **hàm ý chính sách** theo [policy-implications.md](references/policy-implications.md): tách riêng hàm ý
-  cho **nhà đầu tư** và cho **nhà nước/cơ quan quản lý**, mỗi hàm ý gắn với kết quả cụ thể (không viết hàm ý
-  chung chung không nguồn gốc), kèm điều kiện áp dụng và rủi ro.
+- Tạo `03_manuscript/01-paper-full.md` từ đề cương Bước 3: điền Chương 4 (đặc tính dữ liệu, kết quả theo từng
+  khối mô hình, độ vững, thảo luận; bảng/hình trích từ `06_figures/`), chốt Tóm tắt & Abstract bằng kết quả
+  thật, đối chiếu từng giả thuyết ở Mục 5.1 (chấp nhận/bác bỏ/phần), hạn chế ở 5.3.
+- Viết **hàm ý chính sách** theo [policy-implications.md](references/policy-implications.md) đúng thứ tự mẫu:
+  5.2.1 cho **nhà nước/cơ quan quản lý**, 5.2.2 cho **định chế tài chính/doanh nghiệp liên quan**, 5.2.3 cho
+  **nhà đầu tư** — mỗi hàm ý gắn với kết quả/bảng/hình/giả thuyết cụ thể (không viết hàm ý chung chung không
+  nguồn gốc), kèm điều kiện áp dụng và rủi ro.
 - Chạy `check --stage full`, rà soát trích dẫn khớp bảng 50, rà soát placeholder `[CHỜ DỮ LIỆU]` phải hết,
   báo cáo cuối ngắn: đường dẫn bài hoàn chỉnh, số nghiên cứu đã kiểm chứng, số hình, gate đã đạt, hạn chế còn lại.
 
