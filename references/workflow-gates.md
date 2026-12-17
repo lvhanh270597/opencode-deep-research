@@ -67,8 +67,9 @@ ghi `counts` và chuyển `stage` khi đạt; `check`/`status` không có flag n
    placeholder thì trạng thái vẫn `writing_results`, không tuyên bố hoàn thành. Bài định tính không cần
    hình có thể dùng `--min-figures 0` nếu người dùng đồng ý.
 5. **Xuất bản (Bước 7, tuỳ chọn — không phải gate).** Chỉ sau khi `check --stage full` đạt và người dùng
-   đồng ý: copy bài hoàn chỉnh sang repo share `ai-it-thesis-portfolio/bai-nghien-cuu/`, **copy kèm ảnh vào
-   `bai-nghien-cuu/hinh/<slug-vắn>/` và đổi đường dẫn ảnh trong `.md` thành tương đối `hinh/<slug-vắn>/...`**,
+   đồng ý: copy bài hoàn chỉnh sang repo share `ai-it-thesis-portfolio/papers/<english-slug>.md`, **copy kèm ảnh
+   vào `papers/image/<slug-vắn>/` và đổi đường dẫn ảnh trong `.md` thành tương đối `image/<slug-vắn>/...`**
+   (mọi tên thư mục/tệp trong repo share dùng tiếng Anh kebab-case),
    làm sạch ghi chú quy trình/placeholder/đường dẫn nội bộ, thêm 1 dòng vào README (tệp + đề tài), commit &
    push và kiểm tra mọi đích ảnh tồn tại (chi tiết ở SKILL.md Bước 7).
 

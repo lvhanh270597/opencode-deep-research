@@ -35,7 +35,7 @@ project (`.opencode/skills/deep-research/`), mọi đường dẫn tương đố
 | 4 | Tạo thư mục con theo chủ đề trong thư mục gốc nghiên cứu | cây thư mục chuẩn (gọi script `init`) | Không |
 | 5 | Thực thi: thu dữ liệu, code Python, hình kết quả | `04_data/`, `05_code/`, `06_figures/` | **Có** — chỉ chạy sau khi người dùng approve |
 | 6 | Điền dữ liệu + kết quả + hàm ý chính sách/quản trị vào bài | `03_manuscript/01-paper-full.md` | Báo cáo cuối + validate |
-| 7 | Xuất bản vào repo share (tuỳ chọn, chỉ khi người dùng đồng ý) | bản copy trong `ai-it-thesis-portfolio/bai-nghien-cuu/` + ảnh trong `bai-nghien-cuu/hinh/<slug-vắn>/` (link tương đối) + 1 dòng README | Không (tuỳ chọn) |
+| 7 | Xuất bản vào repo share (tuỳ chọn, chỉ khi người dùng đồng ý) | bản copy trong `ai-it-thesis-portfolio/papers/` + ảnh trong `papers/image/<slug-vắn>/` (link tương đối) + 1 dòng README; mọi tên thư mục/tên file dùng tiếng Anh kebab-case | Không (tuỳ chọn) |
 
 Chi tiết từng bước: [workflow và cổng duyệt](references/workflow-gates.md).
 
@@ -158,24 +158,29 @@ Chỉ khi người dùng nói rõ approve/cho chạy (ghi `approve --gate execut
 
 - Chỉ chạy sau khi `check --stage full` đạt và người dùng đồng ý đưa bài lên repo share.
 - Repo share mặc định: `D:\git\github.com\lvhanh270597\ai-it-thesis-portfolio` (public), thư mục
-  `bai-nghien-cuu/`.
-- Biến `<slug-tiếng-việt-không-dấu>` (tên file mô tả đề tài, chữ thường không dấu, nối bằng `-`) và
-  `<slug-vắn>` (thư mục ảnh, vd. `vang-9999`, `ai-it`, `cai-toi`).
-- Copy `03_manuscript/01-paper-full.md` thành `bai-nghien-cuu/<slug-tiếng-việt-không-dấu>.md`.
+  `papers/`.
+- **Tên thư mục và tên file trong repo share luôn dùng tiếng Anh** (kể cả khi nội dung bài viết bằng tiếng
+  Việt): chữ thường, không dấu, nối bằng `-` (kebab-case). Ví dụ: `papers/gold-9999-basis-and-short-world-gold.md`,
+  `papers/image/vang-9999/fig-4-1-premium-9999.png`; không đặt `bai-nghien-cuu/`, `hinh/`, `cai-toi/`,
+  `hinh-4-1-...png`. `<slug-tiếng-anh>` là tên file bài viết; `<slug-vắn>` là thư mục ảnh (vd. `vang-9999`,
+  `ai-it`, `self`).
+- Copy `03_manuscript/01-paper-full.md` thành `papers/<slug-tiếng-anh>.md`.
 - **Copy ảnh được bài tham chiếu:** lấy toàn bộ file ảnh mà bài dùng (thường ở `06_figures/`, chỉ các file
-  thực sự được chèn, không copy cả thư mục rác) sang `bai-nghien-cuu/hinh/<slug-vắn>/`, giữ nguyên tên file.
-  **Trong bản `.md` của repo share, đổi mọi đường dẫn ảnh thành đường dẫn tương đối
-  `hinh/<slug-vắn>/<tên-file>.png`** (tính từ `bai-nghien-cuu/`), kèm alt text/caption đúng số hiệu Hình.
+  thực sự được chèn, không copy cả thư mục rác) sang `papers/image/<slug-vắn>/`; giữ tên file nếu đã là tiếng
+  Anh kebab-case, nếu chưa (tên tiếng Việt, `hinh-...`) thì đổi sang tên tiếng Anh kebab-case (vd.
+  `fig-4-1-premium-9999.png`). **Trong bản `.md` của repo share, đổi mọi đường dẫn ảnh thành đường dẫn tương đối
+  `image/<slug-vắn>/<tên-file>.png`** (tính từ `papers/`), kèm alt text/caption đúng số hiệu Hình.
 - **Trước khi copy, làm sạch bản xuất bản:** bỏ mọi ghi chú quy trình nội bộ (trạng thái, gate, checkpoint,
   "Bước N", "tạm thời", placeholder kiểu `[...]`), mọi đường dẫn nội bộ như `00_admin/`, `02_literature/`,
   `04_data/`, `05_code/`, `06_figures/`, `07_results/`; dùng "bài nghiên cứu" thay "luận văn" (giữ cụm
   "format luận văn hướng ứng dụng UEH" ở bìa); rà mục lục khớp heading và thứ tự mục; kiểm tra từng ảnh
   bằng đường dẫn tương đối tồn tại thật (không để `../06_figures/`, đường dẫn tuyệt đối hay tên file cũ).
-- Cập nhật `README.md` ở gốc repo: thêm đúng 1 dòng vào bảng `Tệp | Đề tài` (link tới file + tiêu đề đề tài).
-  README giữ tối giản — chỉ nói tệp gì và đề tài gì; không thêm ghi chú lịch sử, không giải thích quy trình.
+- Cập nhật `README.md` ở gốc repo: thêm đúng 1 dòng vào bảng `Tệp | Đề tài` (link tới `papers/<slug-tiếng-anh>.md`
+  + tiêu đề đề tài). README giữ tối giản — chỉ nói tệp gì và đề tài gì; không thêm ghi chú lịch sử, không
+  giải thích quy trình.
 - Commit & push lên `origin/main`, kiểm tra `git status` sạch (ảnh PNG phải được `git add`), rồi báo lại
-  link/commit. Kiểm tra nhanh: số ảnh trong thư mục `hinh/<slug-vắn>/` bằng số thẻ `![...](hinh/...)` trong bài
-  và mọi đích ảnh tồn tại.
+  link/commit. Kiểm tra nhanh: số ảnh trong thư mục `papers/image/<slug-vắn>/` bằng số thẻ `![...](image/...)`
+  trong bài và mọi đích ảnh tồn tại; không còn tên thư mục/file tiếng Việt trong repo share.
 
 ## Báo cáo cho người dùng
 
