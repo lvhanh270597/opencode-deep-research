@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Nghiên cứu chuyên sâu từ một câu hỏi đầu vào — xác định lĩnh vực, lập kế hoạch đa khía cạnh (đời thường, tâm linh, khoa học với bảng ≥50 nghiên cứu đã kiểm chứng), viết bài nghiên cứu ≥5000 từ theo mẫu UEH Master of Finance hướng Ứng dụng 5 chương (UEH-8340201), lưu vào thư mục theo chủ đề, và chỉ khi người dùng duyệt mới thu thập dữ liệu bằng Python, trích xuất hình ảnh kết quả và điền kết quả + hàm ý chính sách vào bài.
+description: Nghiên cứu chuyên sâu từ một câu hỏi đầu vào — xác định lĩnh vực, lập kế hoạch đa khía cạnh (đời thường, tâm linh, khoa học với bảng ≥50 nghiên cứu đã kiểm chứng), viết bài nghiên cứu ≥5000 từ theo format luận văn hướng ứng dụng UEH (5 chương; mặc định mẫu Master of Finance 8340201, linh hoạt ngành/hướng theo đề tài), lưu vào thư mục theo chủ đề, chỉ khi người dùng duyệt mới thu thập dữ liệu bằng Python, trích xuất hình ảnh kết quả, điền kết quả + hàm ý vào bài, và tuỳ chọn xuất bản bài hoàn chỉnh vào repo share.
 ---
 
 # Deep Research — từ câu hỏi đến bài nghiên cứu hoàn chỉnh
@@ -25,7 +25,7 @@ project (`.opencode/skills/deep-research/`), mọi đường dẫn tương đố
    liệu cá nhân nhạy cảm khi chưa có cơ sở đồng ý; dữ liệu người tham gia khảo sát/phỏng vấn phải ẩn danh.
    Tuân thủ quy định UEH về đạo văn và sử dụng AI trong sản phẩm học thuật khi áp dụng.
 
-## Sáu bước — tổng quan
+## Các bước — tổng quan
 
 | Bước | Việc | Sản phẩm bắt buộc | Dừng ở gate? |
 |---|---|---|---|
@@ -34,7 +34,8 @@ project (`.opencode/skills/deep-research/`), mọi đường dẫn tương đố
 | 3 | Đề cương/bài nghiên cứu UEH ≥5000 từ (chưa có dữ liệu/kết quả) | `03_manuscript/00-paper-outline-UEH.md` | **Có** — chờ người dùng review |
 | 4 | Tạo thư mục con theo chủ đề trong thư mục gốc nghiên cứu | cây thư mục chuẩn (gọi script `init`) | Không |
 | 5 | Thực thi: thu dữ liệu, code Python, hình kết quả | `04_data/`, `05_code/`, `06_figures/` | **Có** — chỉ chạy sau khi người dùng approve |
-| 6 | Điền dữ liệu + kết quả + hàm ý chính sách vào bài | `03_manuscript/01-paper-full.md` | Báo cáo cuối + validate |
+| 6 | Điền dữ liệu + kết quả + hàm ý chính sách/quản trị vào bài | `03_manuscript/01-paper-full.md` | Báo cáo cuối + validate |
+| 7 | Xuất bản vào repo share (tuỳ chọn, chỉ khi người dùng đồng ý) | bản copy trong `ai-it-thesis-portfolio/bai-nghien-cuu/` + 1 dòng README | Không (tuỳ chọn) |
 
 Chi tiết từng bước: [workflow và cổng duyệt](references/workflow-gates.md).
 
@@ -88,32 +89,38 @@ Lập `01_plan/research-plan.md` phủ ba khía cạnh, trọng tâm khoa học:
   đối chiếu. Sưu tầm bản toàn văn hợp pháp vào `02_literature/papers/` (chỉ nguồn truy cập hợp pháp),
   còn lại lưu metadata + ghi chú trong `02_literature/notes/`.
 
-## Bước 3 — Đề cương/bài nghiên cứu theo chuẩn UEH (gate review)
+## Bước 3 — Triển khai đề cương/bài nghiên cứu theo format luận văn hướng ứng dụng UEH (gate review)
 
-Viết `03_manuscript/00-paper-outline-UEH.md` tối thiểu **5000 từ** theo mẫu UEH **Master of Finance
-hướng Ứng dụng (UEH-8340201, 5 chương)** trong [ueh-format.md](references/ueh-format.md) (bản mẫu gốc
-đính kèm tại `references/ueh-applied-template-blueprint.md`) và dàn ý/word-budget trong
-[manuscript-outline.md](references/manuscript-outline.md):
+Viết `03_manuscript/00-paper-outline-UEH.md` tối thiểu **5000 từ** theo format luận văn hướng ứng dụng UEH
+(mặc định mẫu **Master of Finance hướng Ứng dụng, UEH-8340201, 5 chương** trong
+[ueh-format.md](references/ueh-format.md); bản mẫu gốc đính kèm tại
+`references/ueh-applied-template-blueprint.md`; dàn ý/ngân sách từ tại
+[manuscript-outline.md](references/manuscript-outline.md)). Đây là **bài nghiên cứu viết theo format luận văn
+hướng ứng dụng**, không phải luận văn nộp trường: phần bìa (ngành, hướng đào tạo, mã số, tên loại bìa) điền
+theo lĩnh vực/đề tài thực tế nếu người dùng cung cấp khác (vd. Triết học — Hướng Nghiên cứu); không có thông
+tin riêng thì giữ mặc định Tài chính — Ứng dụng — 8340201.
 
 - Phần mở đầu: trang bìa chính/phụ, lời cam đoan, mục lục đến cấp 3, danh mục kí hiệu/viết tắt và bảng/hình,
   **Tóm tắt & Abstract** (mỗi thứ ~250–350 từ, 4 đoạn chuẩn + từ khóa).
 - Chương 1 (1.1–1.8): lý do chọn đề tài, vấn đề nghiên cứu, mục tiêu, câu hỏi đánh số, giả thuyết H1..Hn,
-  đóng góp, đối tượng/phạm vi (không gian/thời gian/đơn vị phân tích), kết cấu.
+  đóng góp, đối tượng/phạm vi (không gian/thời gian/đơn vị phân tích), kết cấu bài nghiên cứu.
 - Chương 2: khái niệm X/Y và cách lượng hóa (2.1), lý thuyết nền tảng + tiểu kết (2.2), tổng quan thực
   nghiệm quốc tế → Việt Nam từ bảng ≥50 nghiên cứu + tiểu kết 3 khoảng trống (2.3).
 - Chương 3: dữ liệu & định nghĩa biến kèm Bảng 3.1 đúng 5 cột (Loại biến | Tên biến | Ký hiệu | Cách đo/Đơn vị |
   Nguồn), mô hình nghiên cứu, và từng phương pháp theo cấu trúc 3 phần (mục tiêu/ưu điểm → thiết lập/kiểm định/
-  ước lượng → ý nghĩa kinh tế) theo [research-design.md](references/research-design.md).
+  ước lượng → ý nghĩa kinh tế/thực tiễn) theo [research-design.md](references/research-design.md).
 - Chương 4 (Bước 3 chỉ đặt khung `[CHỜ DỮ LIỆU — Bước 5]`): đặc tính dữ liệu (mô tả + ADF/PP/JB), kết quả
-  theo từng khối mô hình thật của đề tài, kiểm định bổ trợ, độ vững ≥2 kịch bản, thảo luận.
-- Chương 5: dự thảo kết luận theo từng giả thuyết + khung hàm ý (5.2.1 quản lý nhà nước → 5.2.2 định chế
-  tài chính → 5.2.3 nhà đầu tư) + hạn chế (chưa khẳng định kết quả chưa có).
+  theo từng khối mô hình thật của đề tài, kiểm định bổ trợ, độ vững ≥2 kịch bản, thảo luận. Với đề tài định
+  tính/thuần lý thuyết, thay khối kiểm định định lượng bằng khung phân tích phù hợp (không bắt buộc ADF/PP/JB).
+- Chương 5: dự thảo kết luận theo từng giả thuyết + khung hàm ý (5.2.1 cơ quan quản lý/chính sách → 5.2.2
+  tổ chức/doanh nghiệp/định chế liên quan → 5.2.3 cá nhân/người thực hành; đề tài tài chính dùng định chế tài
+  chính → nhà đầu tư) + hạn chế (chưa khẳng định kết quả chưa có).
 - Văn phong ngôi thứ ba (trừ Lời cam đoan), APA 7th biến thể UEH khớp 100% giữa thân bài và danh mục;
   bảng/hình đánh số theo chương. Tài liệu tham khảo trích đúng các nghiên cứu đã kiểm chứng ở Bước 2.
 - Trước khi viết: ghi mẫu áp dụng vào `00_admin/ueh-format-source.md` (mẫu applied đính kèm trong skill +
   ngày áp dụng; nếu UEH ban hành văn bản chính thức mới hơn thì văn bản chính thức thắng).
-- Viết xong chạy `check --stage outline` (phải đạt ≥5000 từ, đủ bảng 50, đủ mục bắt buộc), báo cáo ngắn
-  kèm đường dẫn file và **dừng chờ người dùng review**. Ghi `STATE.json: outline_review=pending`.
+- Viết xong chạy `check --stage outline --update-state` (phải đạt ≥5000 từ, đủ bảng 50, đủ mục bắt buộc),
+  báo cáo ngắn kèm đường dẫn file và **dừng chờ người dùng review**.
 
 ## Bước 4 — Thư mục chủ đề
 
@@ -139,12 +146,24 @@ Chỉ khi người dùng nói rõ approve/cho chạy (ghi `approve --gate execut
 - Tạo `03_manuscript/01-paper-full.md` từ đề cương Bước 3: điền Chương 4 (đặc tính dữ liệu, kết quả theo từng
   khối mô hình, độ vững, thảo luận; bảng/hình trích từ `06_figures/`), chốt Tóm tắt & Abstract bằng kết quả
   thật, đối chiếu từng giả thuyết ở Mục 5.1 (chấp nhận/bác bỏ/phần), hạn chế ở 5.3.
-- Viết **hàm ý chính sách** theo [policy-implications.md](references/policy-implications.md) đúng thứ tự mẫu:
-  5.2.1 cho **nhà nước/cơ quan quản lý**, 5.2.2 cho **định chế tài chính/doanh nghiệp liên quan**, 5.2.3 cho
-  **nhà đầu tư** — mỗi hàm ý gắn với kết quả/bảng/hình/giả thuyết cụ thể (không viết hàm ý chung chung không
-  nguồn gốc), kèm điều kiện áp dụng và rủi ro.
-- Chạy `check --stage full`, rà soát trích dẫn khớp bảng 50, rà soát placeholder `[CHỜ DỮ LIỆU]` phải hết,
+- Viết **hàm ý chính sách/quản trị** theo [policy-implications.md](references/policy-implications.md) đúng thứ
+  tự mẫu: 5.2.1 cho **nhà nước/cơ quan quản lý**, 5.2.2 cho **tổ chức/doanh nghiệp/định chế liên quan**,
+  5.2.3 cho **cá nhân/người thực hành** (đề tài tài chính: định chế tài chính → nhà đầu tư) — mỗi hàm ý gắn
+  với kết quả/bảng/hình/giả thuyết cụ thể (không viết hàm ý chung chung không nguồn gốc), kèm điều kiện áp
+  dụng và rủi ro.
+- Chạy `check --stage full --update-state`, rà soát trích dẫn khớp bảng 50, rà soát placeholder `[CHỜ DỮ LIỆU]` phải hết,
   báo cáo cuối ngắn: đường dẫn bài hoàn chỉnh, số nghiên cứu đã kiểm chứng, số hình, gate đã đạt, hạn chế còn lại.
+
+## Bước 7 — Xuất bản vào repo share (tuỳ chọn, chỉ khi người dùng đồng ý)
+
+- Chỉ chạy sau khi `check --stage full` đạt và người dùng đồng ý đưa bài lên repo share.
+- Repo share mặc định: `D:\git\github.com\lvhanh270597\ai-it-thesis-portfolio` (public), thư mục
+  `bai-nghien-cuu/`.
+- Copy `03_manuscript/01-paper-full.md` thành `bai-nghien-cuu/<slug-tiếng-việt-không-dấu>.md` (tên mô tả đề
+  tài, chữ thường không dấu, nối bằng `-`, đuôi `.md`).
+- Cập nhật `README.md` ở gốc repo: thêm đúng 1 dòng vào bảng `Tệp | Đề tài` (link tới file + tiêu đề đề tài).
+  README giữ tối giản — chỉ nói tệp gì và đề tài gì; không thêm ghi chú lịch sử, không giải thích quy trình.
+- Commit & push lên `origin/main`, kiểm tra `git status` sạch rồi báo lại link/commit.
 
 ## Báo cáo cho người dùng
 
@@ -157,7 +176,8 @@ Mỗi gate cần người dùng duyệt (domain, outline_review, execution) ph�
 đang hỏi**, không chỉ báo đường dẫn file:
 
 1. Mở/hiển thị file Markdown cần duyệt cho người dùng trong ứng dụng (công cụ file/trình duyệt của phiên:
-   hiện file bằng đường dẫn, vd. browser `tabs.open({path})` trả `shown:"file"`), đồng thời đưa vào chat một
+   gọi `browser.tabs.open({ path })` trả `shown:"file"`; nếu không có browser thì đưa nội dung/gói duyệt đầy
+   đủ hơn vào chat kèm đường dẫn file). Đồng thời đưa vào chat một
    **gói duyệt (review packet)** đủ đọc và quyết định: tiêu đề/câu hỏi, giả định diễn giải, giả thuyết hoặc
    quyết định chính, phương pháp/chi phí liên quan, phần còn placeholder/giới hạn, và số liệu kiểm chứng
    (số từ, số nghiên cứu verified, số hình). File dài thì gói duyệt trong chat + toàn văn qua file hiển thị;

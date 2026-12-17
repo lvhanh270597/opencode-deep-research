@@ -9,6 +9,7 @@ import argparse
 import csv
 import json
 import re
+import shutil
 import sys
 import unicodedata
 from datetime import datetime, timezone
@@ -105,12 +106,13 @@ def outline_template(question: str, domain: str) -> str:
 > Trạng thái: ĐỀ CƯƠNG BƯỚC 3 (chưa có dữ liệu/kết quả thực nghiệm).
 > Câu hỏi gốc: {question}
 > Lĩnh vực dự kiến: {domain}
-> Định dạng: mẫu UEH Master of Finance hướng Ứng dụng (UEH-8340201, 5 chương) — xem 00_admin/ueh-format-source.md.
+> Định dạng: bài nghiên cứu theo format luận văn hướng ứng dụng UEH (mặc định mẫu Master of Finance
+> hướng Ứng dụng, UEH-8340201, 5 chương) — xem 00_admin/ueh-format-source.md.
 >
 > BỘ GIÁO DỤC VÀ ĐÀO TẠO — ĐẠI HỌC KINH TẾ THÀNH PHỐ HỒ CHÍ MINH
 > [HỌ VÀ TÊN HỌC VIÊN] — [TÊN ĐỀ TÀI IN HOA]
-> Chuyên ngành: Tài chính — Hướng đào tạo: Ứng dụng — Mã số: 8340201
-> ĐỀ ÁN TỐT NGHIỆP THẠC SĨ KINH TẾ — Người hướng dẫn khoa học: [học hàm, học vị, họ tên]
+> Chuyên ngành: [NGÀNH — mặc định Tài chính] — Hướng đào tạo: [Ứng dụng/Nghiên cứu — mặc định Ứng dụng] — Mã số: [mặc định 8340201]
+> [LOẠI BÌA — mặc định ĐỀ ÁN TỐT NGHIỆP THẠC SĨ KINH TẾ] — Người hướng dẫn khoa học: [học hàm, học vị, họ tên]
 
 ## LỜI CAM ĐOAN
 
@@ -140,7 +142,7 @@ TODO (bối cảnh, kênh truyền dẫn, tính không đồng nhất, khoảng 
 
 ### 1.2 Vấn đề nghiên cứu
 
-TODO (3 hạn chế của nghiên cứu hiện có: cấp tổng thể/thiếu phân rã; tuyến tính/trung bình bỏ sót cực trị; thiếu tổ hợp kỹ thuật sâu).
+TODO (3 hạn chế chính của nghiên cứu hiện có so với khoảng trống đề tài sẽ lấp).
 
 ### 1.3 Mục tiêu nghiên cứu
 
@@ -165,7 +167,7 @@ TODO (học thuật + thực tiễn)
 
 TODO (đối tượng quan hệ biến; không gian; thời gian và tần suất; đơn vị phân tích; lý do giới hạn dữ liệu)
 
-### 1.8 Kết cấu của luận văn
+### 1.8 Kết cấu của bài nghiên cứu
 
 TODO (tóm lược 5 chương)
 
@@ -217,7 +219,7 @@ TODO (phương trình đặc tả tổng quát bằng kí hiệu thật của đ
 
 ### 3.3 Phương pháp nghiên cứu
 
-TODO (mỗi phương pháp: (a) mục tiêu & ưu điểm, (b) thiết lập/công thức/kiểm định/kỹ thuật ước lượng, (c) ý nghĩa kinh tế; chỉ ghi phương pháp sẽ thật sự chạy)
+TODO (mỗi phương pháp: (a) mục tiêu & ưu điểm, (b) thiết lập/công thức/kiểm định/kỹ thuật ước lượng, (c) ý nghĩa kinh tế/thực tiễn; chỉ ghi phương pháp sẽ thật sự chạy)
 
 ## CHƯƠNG 4: KẾT QUẢ NGHIÊN CỨU VÀ THẢO LUẬN
 
@@ -229,7 +231,7 @@ TODO (mỗi phương pháp: (a) mục tiêu & ưu điểm, (b) thiết lập/cô
 
 #### 4.1.2 Kiểm định tính dừng và đặc tính phân phối
 
-[CHỜ DỮ LIỆU — Bước 5] TODO (ADF/PP, Jarque–Bera — Bảng 4.2)
+[CHỜ DỮ LIỆU — Bước 5] TODO (ADF/PP, Jarque–Bera — Bảng 4.2; đề tài định tính thay bằng khung phân tích phù hợp)
 
 ### 4.2 Kết quả mô hình định lượng 1
 
@@ -263,11 +265,11 @@ TODO (khung ở Bước 3; đối chiếu H1..Hn ở Bước 6)
 
 TODO (khung; điền căn cứ kết quả ở Bước 6)
 
-#### 5.2.2 Đối với các định chế tài chính
+#### 5.2.2 Đối với các tổ chức/doanh nghiệp/định chế liên quan (đề tài tài chính: định chế tài chính)
 
 TODO (khung; điền căn cứ kết quả ở Bước 6)
 
-#### 5.2.3 Đối với nhà đầu tư
+#### 5.2.3 Đối với cá nhân/người thực hành (đề tài tài chính: nhà đầu tư)
 
 TODO (khung; điền căn cứ kết quả ở Bước 6)
 
@@ -289,9 +291,11 @@ def cmd_init(args: argparse.Namespace) -> int:
     root = Path(args.root).expanduser().resolve()
     slug = args.slug or slugify(args.topic or args.question)
     project = root / slug
-    if project.exists() and any(project.iterdir()) and not args.force:
-        print(f"EXISTS {project} — khong ghi de. Dung 'status' de xem tien do, hoac --force neu nguoi dung yeu cau tao lai.")
-        return 2
+    if project.exists() and any(project.iterdir()):
+        if not args.force:
+            print(f"EXISTS {project} — khong ghi de. Dung 'status' de xem tien do, hoac --force neu nguoi dung yeu cau tao lai.")
+            return 2
+        shutil.rmtree(project)
     root.mkdir(parents=True, exist_ok=True)
     for sub in SUBDIRS:
         (project / sub).mkdir(parents=True, exist_ok=True)
@@ -301,7 +305,7 @@ def cmd_init(args: argparse.Namespace) -> int:
         "topic": args.topic or args.question,
         "domain": args.domain or "",
         "slug": slug,
-        "stage": "intake",
+        "stage": "planning" if args.domain_confirmed else "intake",
         "domain_confirmed": bool(args.domain_confirmed),
         "gates": {"domain": "confirmed" if args.domain_confirmed else "pending",
                   "outline_review": "pending", "execution": "pending"},
@@ -321,8 +325,9 @@ def cmd_init(args: argparse.Namespace) -> int:
     write_if_absent(project / "00_admin" / "approvals.md", "# Nhật ký duyệt (gate)\n\nGhi mỗi lần người dùng duyệt: ngày, gate, nội dung.\n")
     write_if_absent(project / "00_admin" / "ueh-format-source.md",
                     "# Nguồn chuẩn UEH đã tra cứu\n\n"
-                    "Mẫu mặc định của skill: UEH Master of Finance hướng Ứng dụng (UEH-8340201, 5 chương)\n"
-                    "— file mẫu người dùng cung cấp, bản đính kèm trong skill tại references/ueh-applied-template-blueprint.md.\n"
+                    "Format mặc định của skill: bài nghiên cứu theo format luận văn hướng ứng dụng UEH — mẫu Master of Finance\n"
+                    "hướng Ứng dụng (UEH-8340201, 5 chương), bản đính kèm trong skill tại references/ueh-applied-template-blueprint.md.\n"
+                    "Ngành/hướng/mã số/loại bìa điền theo đề tài thực tế nếu khác mặc định.\n"
                     "Ghi thêm nếu có văn bản UEH chính thức mới hơn được đối chiếu: tên văn bản, cơ quan ban hành, URL, ngày truy cập.\n")
     write_if_absent(project / "01_plan" / "research-plan.md", """# Kế hoạch nghiên cứu đa khía cạnh
 
@@ -436,6 +441,10 @@ def cmd_approve(args: argparse.Namespace) -> int:
     gates[args.gate] = "approved"
     if args.gate == "domain":
         state["domain_confirmed"] = True
+        if state.get("stage") in (None, "intake"):
+            state["stage"] = "planning"
+    if args.gate == "outline_review":
+        state["stage"] = "outline_approved"
     if args.gate == "execution":
         state["stage"] = "executing"
     save_state(project, state)
@@ -458,8 +467,11 @@ def cmd_check(args: argparse.Namespace) -> int:
     if verified < args.min_studies:
         problems.append(f"literature verified {verified} < {args.min_studies}")
 
-    manuscript = project / "03_manuscript" / ("00-paper-outline-UEH.md" if args.stage == "outline" else "01-paper-full.md")
+    outline = project / "03_manuscript" / "00-paper-outline-UEH.md"
+    full = project / "03_manuscript" / "01-paper-full.md"
+    manuscript = outline if args.stage == "outline" else full
     words = word_count(manuscript) if manuscript.exists() else 0
+    figures, fig_problems = count_figures(project)
     if not manuscript.exists():
         problems.append(f"thiếu bài viết: {manuscript}")
     else:
@@ -473,14 +485,30 @@ def cmd_check(args: argparse.Namespace) -> int:
         if args.stage == "full":
             if "[chờ dữ liệu" in text:
                 problems.append("bài full vẫn còn placeholder [CHỜ DỮ LIỆU …]")
-            figures, fig_problems = count_figures(project)
-            problems += fig_problems
-            if figures < 1:
-                problems.append("chưa có hình kết quả nào được đăng ký trong 06_figures/figure-index.csv")
+            if args.min_figures > 0:
+                problems += fig_problems
+                if figures < args.min_figures:
+                    problems.append(
+                        f"chưa đủ hình kết quả đăng ký trong 06_figures/figure-index.csv ({figures} < {args.min_figures})"
+                    )
             if (state.get("gates") or {}).get("execution") != "approved":
                 problems.append("gate execution chưa approved (Bước 5 không được chạy trước duyệt)")
-        else:
-            figures = 0
+
+    state_updated = False
+    if args.update_state:
+        state["counts"] = {
+            "literature_verified": verified,
+            "words_outline": word_count(outline) if outline.exists() else 0,
+            "words_full": word_count(full) if full.exists() else 0,
+            "figures": figures,
+        }
+        if not problems:
+            if args.stage == "outline":
+                state["stage"] = "awaiting_review"
+            elif (state.get("gates") or {}).get("execution") == "approved":
+                state["stage"] = "done"
+        save_state(project, state)
+        state_updated = True
 
     report = {
         "stage": args.stage,
@@ -490,6 +518,8 @@ def cmd_check(args: argparse.Namespace) -> int:
         "words": words,
         "min_words": args.min_words,
         "figures": figures if args.stage == "full" else None,
+        "min_figures": args.min_figures if args.stage == "full" else None,
+        "state_updated": state_updated,
         "problems": problems,
         "pass": not problems,
     }
@@ -502,13 +532,13 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_init = sub.add_parser("init")
-    p_init.add_argument("--root", required=True, help="Thu muc goc chua cac de tai (mac dinh: thu muc lam viec hien tai)")
+    p_init.add_argument("--root", default=".", help="Thu muc goc chua cac de tai (mac dinh: thu muc lam viec hien tai)")
     p_init.add_argument("--question", required=True)
     p_init.add_argument("--topic", default="", help="Chu de de dat ten thu muc; mac dinh suy tu cau hoi")
     p_init.add_argument("--slug", default="", help="Ten thu muc tuy chinh (mac dinh: slug tu topic/cau hoi)")
     p_init.add_argument("--domain", default="")
     p_init.add_argument("--domain-confirmed", action="store_true")
-    p_init.add_argument("--force", action="store_true")
+    p_init.add_argument("--force", action="store_true", help="Xoa thu muc cu va tao lai tu dau")
     p_init.set_defaults(func=cmd_init)
 
     p_status = sub.add_parser("status")
@@ -526,6 +556,8 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--stage", required=True, choices=["outline", "full"])
     p_check.add_argument("--min-words", type=int, default=5000)
     p_check.add_argument("--min-studies", type=int, default=50)
+    p_check.add_argument("--min-figures", type=int, default=1, help="So hinh toi thieu o stage full (dat 0 neu bai khong can hinh)")
+    p_check.add_argument("--update-state", action="store_true", help="Ghi counts (va stage khi dat) vao STATE.json")
     p_check.set_defaults(func=cmd_check)
 
     args = parser.parse_args(argv)

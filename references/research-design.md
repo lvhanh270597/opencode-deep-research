@@ -13,7 +13,7 @@ Bước 5 đúng như đã duyệt (thay đổi trọng yếu → quay lại gat
   tương ứng từng quan hệ.
 - **3.3. Phương pháp nghiên cứu:** mỗi phương pháp trình bày 3 phần — (a) mục tiêu và ưu điểm,
   (b) thiết lập mô hình/hàm mục tiêu/công thức toán, kiểm định liên quan (vd. Wald nếu là hồi quy) và kỹ
-  thuật ước lượng (Bootstrap/Kernel/Bandwidth nếu dùng), (c) ý nghĩa kinh tế. Sắp xếp: phương pháp chính,
+  thuật ước lượng (Bootstrap/Kernel/Bandwidth nếu dùng), (c) ý nghĩa kinh tế/thực tiễn. Sắp xếp: phương pháp chính,
   phương pháp mở rộng/phân tích theo nhóm-trạng thái, kiểm định bổ trợ. **Chỉ ghi phương pháp sẽ thật sự
   chạy**: không chép ví dụ QR/QQR/CIQ của mẫu nếu thiết kế không dùng; thay bằng phương pháp thật
   (ADF, phân phối cửa sổ, phân vị, mô phỏng...) và ghi rõ tiêu chí chấp nhận/bác bỏ mỗi giả thuyết.

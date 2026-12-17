@@ -45,9 +45,10 @@ không dùng câu hỏi nguyên văn làm tên.
 ## Máy trạng thái (STATE.json)
 
 Các trường tối thiểu: `question`, `domain`, `domain_confirmed`, `stage`
-(`intake|planning|outline|awaiting_review|executing|writing_results|done|blocked`),
+(`intake|planning|outline|awaiting_review|outline_approved|executing|writing_results|done|blocked`),
 `gates: {domain, outline_review, execution}`, `counts: {literature_verified, words_outline, words_full, figures}`,
-`updated_at`. Cập nhật qua script (`init` tạo, `approve` ghi gate, `check` chỉ đọc/không tự sửa gate).
+`updated_at`. Cập nhật qua script (`init` tạo, `approve` ghi gate + chuyển `stage`, `check --update-state`
+ghi `counts` và chuyển `stage` khi đạt; `check`/`status` không có flag này chỉ đọc, không tự sửa).
 
 ## Các cổng
 
@@ -62,8 +63,12 @@ Các trường tối thiểu: `question`, `domain`, `domain_confirmed`, `stage`
    dữ liệu cụ thể. Ghi bằng `approve --gate execution --note "<nội dung duyệt>"`. Chỉ sau đó mới crawl/
    khảo sát/chạy mô hình. Nếu nguồn dữ liệu cần thay đổi trọng yếu so với kế hoạch đã duyệt → dừng, báo
    cáo, chờ duyệt bổ sung.
-4. **Hoàn tất (Bước 6).** `check --stage full` phải đạt; nếu thiếu hình/kết quả/chưa hết placeholder thì
-   trạng thái vẫn `writing_results`, không tuyên bố hoàn thành.
+4. **Hoàn tất (Bước 6).** `check --stage full --update-state` phải đạt; nếu thiếu hình/kết quả/chưa hết
+   placeholder thì trạng thái vẫn `writing_results`, không tuyên bố hoàn thành. Bài định tính không cần
+   hình có thể dùng `--min-figures 0` nếu người dùng đồng ý.
+5. **Xuất bản (Bước 7, tuỳ chọn — không phải gate).** Chỉ sau khi `check --stage full` đạt và người dùng
+   đồng ý: copy bài hoàn chỉnh sang repo share `ai-it-thesis-portfolio/bai-nghien-cuu/`, thêm 1 dòng vào
+   README (tệp + đề tài), commit & push (chi tiết ở SKILL.md Bước 7).
 
 ## Kỷ luật làm việc khi có lỗi nguồn
 

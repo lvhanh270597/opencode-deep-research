@@ -1,10 +1,12 @@
-# Chuẩn trình bày UEH — mẫu Master of Finance hướng Ứng dụng (mặc định của skill)
+# Chuẩn trình bày UEH — format luận văn hướng ứng dụng (mặc định: Master of Finance hướng Ứng dụng)
 
 Nguồn mẫu do người dùng cung cấp: `ueh_finance_applied_thesis_template.md` (UEH Master of Finance
 Applied Thesis/Research Paper Template, 5 chương). Bản gốc của mẫu được đính kèm trong skill tại
 `references/ueh-applied-template-blueprint.md` — đọc file đó khi cần chi tiết từng mục. Mẫu này là
 mặc định cố định của skill từ 15/12/2026 (thay cho cấu trúc luận văn thạc sĩ 5 chương cũ và mẫu
-tổng quát 6 chương).
+tổng quát 6 chương). Đây là format cho **bài nghiên cứu viết theo mẫu luận văn hướng ứng dụng**:
+ngành, hướng đào tạo, mã số và tên loại bìa điền theo đề tài thực tế (mặc định Tài chính — Ứng dụng —
+8340201 — "Đề án tốt nghiệp thạc sĩ kinh tế" nếu không có thông tin khác).
 
 ## Quy tắc nguồn
 
@@ -16,7 +18,7 @@ tổng quát 6 chương).
 
 ## Văn phong và quy ước (mẫu Mục 0)
 
-- Ngôi thứ ba học thuật ("Nghiên cứu này...", "Luận văn xem xét...", "Kết quả thực nghiệm chỉ ra...");
+- Ngôi thứ ba học thuật ("Nghiên cứu này...", "Bài nghiên cứu xem xét...", "Kết quả thực nghiệm chỉ ra...");
   không dùng "tôi/chúng tôi" trừ Lời cam đoan.
 - Mỗi tiểu mục viết theo cấu trúc 3 bước: dẫn nhập mục tiêu → triển khai nội dung/phân tích → tiểu kết
   (hàm ý và cầu nối sang mục tiếp theo).
@@ -29,8 +31,10 @@ tổng quát 6 chương).
 ## Phần mở đầu (đánh số trang La mã i–ix trong bản giấy)
 
 1. **Trang bìa chính & trang bìa phụ:** Bộ GD&ĐT, UEH, họ tên học viên, tên đề tài in hoa đậm (thể hiện
-   biến độc lập/phụ thuộc, phạm vi và phương pháp), Chuyên ngành Tài chính, Hướng Ứng dụng, Mã số
-   8340201, "ĐỀ ÁN TỐT NGHIỆP THẠC SĨ KINH TẾ", người hướng dẫn khoa học, năm.
+   biến độc lập/phụ thuộc, phạm vi và phương pháp), chuyên ngành, hướng đào tạo, mã số, tên loại bìa,
+   người hướng dẫn khoa học, năm. Giá trị mặc định của mẫu: Chuyên ngành Tài chính — Hướng Ứng dụng —
+   Mã số 8340201 — "ĐỀ ÁN TỐT NGHIỆP THẠC SĨ KINH TẾ"; điền theo đề tài nếu người dùng cung cấp khác
+   (vd. Triết học — Hướng Nghiên cứu).
 2. **Lời cam đoan (trang i):** tự thực hiện dưới hướng dẫn, số liệu trung thực từ nguồn tin cậy, xử lý
    đúng quy trình, trích dẫn đầy đủ, chưa nộp cho học vị/chương trình khác.
 3. **Danh mục đầu bài (ii–vii):** Mục lục đến cấp mục 3; danh mục kí hiệu và từ viết tắt (gồm cả kí
@@ -55,7 +59,7 @@ tổng quát 6 chương).
   suất + lý do chọn; 3.1.2 đo lường biến kèm **Bảng 3.1** đúng 5 cột: Loại biến | Tên biến | Ký hiệu |
   Cách đo lường/Đơn vị | Nguồn dữ liệu); 3.2 Mô hình nghiên cứu (phương trình đặc tả + cơ sở lựa chọn
   biến); 3.3 Phương pháp (mỗi phương pháp theo cấu trúc 3 phần: mục tiêu & ưu điểm → thiết lập/công
-  thức/kiểm định/kỹ thuật ước lượng → ý nghĩa kinh tế; gồm phương pháp chính, phương pháp mở rộng và
+  thức/kiểm định/kỹ thuật ước lượng → ý nghĩa kinh tế/thực tiễn; gồm phương pháp chính, phương pháp mở rộng và
   kiểm định/kiểm định bổ trợ phù hợp đề tài — không áp đặt tên phương pháp mẫu nếu không phù hợp dữ liệu).
 - **Chương 4: Kết quả nghiên cứu và thảo luận (~35%)** — 4.1 Đặc tính dữ liệu (4.1.1 thống kê mô tả
   Mean/Std/Min/Max/Skewness/Kurtosis ở Bảng 4.1; 4.1.2 tính dừng ADF/PP và phân phối chuẩn Jarque–Bera
@@ -64,11 +68,14 @@ tổng quát 6 chương).
   mô hình định lượng 2/phân tích mở rộng (phi tuyến/bất đối xứng nếu thiết kế có, so sánh nhóm/thị
   trường, đối chiếu chéo hai mô hình nếu có); 4.4 Kiểm định bổ trợ (nếu có); 4.5 Tính bền vững (ít nhất
   2 kịch bản độc lập: thay biến/thang đo, thay khung thời gian/mẫu con/loại cú sốc); nội dung thảo luận
-  đối chiếu lý thuyết Mục 2.2 và thực nghiệm Mục 2.3 trong Chương 4.
+  đối chiếu lý thuyết Mục 2.2 và thực nghiệm Mục 2.3 trong Chương 4. Với đề tài định tính/thuần lý thuyết,
+  thay các kiểm định ADF/PP/JB và mô hình định lượng bằng khung phân tích phù hợp (mã hoá chủ đề, phân
+  tích diễn ngôn, tổng hợp lý thuyết…); vẫn giữ 4.6 thảo luận và độ vững theo cách phù hợp.
 - **Chương 5: Kết luận và hàm ý chính sách (~10%)** — 5.1 Kết luận & trả lời từng giả thuyết (chấp
   nhận/bác bỏ/đúng một phần); 5.2 Hàm ý theo 3 nhóm: 5.2.1 cơ quan quản lý/hoạch định chính sách,
-  5.2.2 định chế tài chính/quản trị, 5.2.3 nhà đầu tư — mọi hàm ý gắn bằng chứng Chương 4; 5.3 Hạn chế
-  (2–3 mục) và hướng phát triển.
+  5.2.2 tổ chức/doanh nghiệp/định chế liên quan (đề tài tài chính: định chế tài chính/quản trị),
+  5.2.3 cá nhân/người thực hành (đề tài tài chính: nhà đầu tư) — mọi hàm ý gắn bằng chứng Chương 4;
+  5.3 Hạn chế (2–3 mục) và hướng phát triển.
 
 ## Tài liệu tham khảo & phụ lục
 
